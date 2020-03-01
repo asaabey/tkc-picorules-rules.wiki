@@ -1,7 +1,3 @@
-# Picorules walktrough 1
-
-
-
 ## Applying Framingham based Cardiovascular risk estimation 
 
 
@@ -54,19 +50,92 @@ dm => rout_cd_dm.dm.val.bind();
 cp_hicvr => rout_careplan.cp_hicvr.val.bind();
 ```
 
-
+The following statement assigns the ```asm_cvra``` variable(hyper-attribute) name and reads from the eadv table where the attribute equals ```asm_cvra```. The table ```eadv``` has been explicitly defined and allows the author to use any table that has an eadv like schema. The ```lastdv()``` function returns the last date as well as last value as two separate hyper-attributes named as ```asm_cvra_dt``` and ```asm_cvra_val```. The term ```._.``` denotes that the actual column in the eadv table (dt or val) is ignored as both are read. 
 
 ```
-asm_cvra => eadv.asm_cvra.val.lastdv();
-        
+asm_cvra => eadv.asm_cvra._.lastdv();
+```
+The following statements read ```dob``` and ```male``` variables by looking up ```dmg_dob``` and ```dmg_gender``` respectively. ```dt.max()``` returns the last date and is interchangable with ```dt.last()```. The rationale for using dmg_gender as a collection is that it could be recorded multiple times at different time points.
+
+```        
 dob => eadv.dmg_dob.dt.max();
 
 male => eadv.dmg_gender.val.max();
 ```
 
+The following statements highlight the simplicity of applying multiple attribute predicates in a single statement. Multiple attributes are wrapped up in ```[]``` separated by commas as in ```[icd_z95_1%,icpc_k54007]```. This is compiled into ```ATT LIKE (icd_z95_1%) OR ATT = (icpc_k54007)``` allowing to use wild cards if needed. 
 
+```
+cabg => eadv.[icd_z95_1%,icpc_k54007].dt.count(0);
+            
+cad => eadv.[icd_i20%,icd_i21%,icd_i22%,icd_i23%,icd_i24%,icd_i25%,icpc_k74%,icpc_k75%,icpc_k76%].dt.count(0);
+            
+cva => eadv.[icd_g46%,icpc_k89%,icpc_k90%,icpc_k91%].dt.count(0);
+```
 
+The following statement is a conditional statement that is compiled into ```SELECT CASE WHEN THEN``` and can only access previously declared hyper-attributes. Every single condition is wrapped up in ```{ }``` and multiple conditions are separated by commas. 
 
+```
+cvd_prev : { (cabg + cad + cva)>0 =>1},{=>0};
+```
 
+More variables are read in using functional statements.
+
+```
+        
+hdl => eadv.lab_bld_cholesterol_hdl.val.last();
+        
+tc => eadv.lab_bld_cholesterol_total.val.last();
+        
+sbp => eadv.obs_bp_systolic.val.last();
+        
+smoke0 => eadv.status_smoking_h2_v1.val.last();
+
+age : { dob < sysdate => round(((sysdate-dob)/365.25),0)};
+        
+smoke : {smoke0>=29 =>1},{0};
+        
+lvh => {. => 0};
+```
+
+```
+#doc(,
+            {
+                txt:"Determine if overide criteria are met",
+                cite:"cvra_nsf_2019"
+            }
+            
+        );
+        
+        
+dmckd1 : {dm=1 and ckd0>=1 => 1},{=>0};
+dm60 : {dm=1 and age>=60 => 1},{=>0};
+ckd3 : {ckd0>=3 => 1},{=>0};
+tc7 : {tc>=7 => 1},{=>0};
+sbp180 : {sbp >=180 => 1},{=>0};
+age74 : {age>74 => 1},{=>0};
+risk_high_ovr : { greatest(dm60,dmckd1,ckd3,tc7,sbp180,age74,cvd_prev)>0 =>1},{=>0};
+```
+
+As long as the condition statements are valid SQL expressions the compiler will pass it through to SQL engine. The following highlight the ability to use complex arithmatic in conditional statements.
+```    
+risk_5_chd : {risk_high_ovr=0 and nvl(hdl,0)>0 => round(100*(1-EXP(-EXP((LN(5)-(15.5305+(28.4441*(1-male))+(-1.4792*LN(age))+(0*LN(age)*LN(age))+(-14.4588*LN(age)*(1-male))+(1.8515*LN(age)*LN(age)*(1-male))+(-0.9119*LN(sbp))+(-0.2767*smoke)+(-0.7181*LN(tc/hdl))+(-0.1759*1)+(-0.1999*1*(1-male))+(-0.5865*0)+(0*0*male)))/(EXP(0.9145)*EXP(-0.2784*(15.5305+(28.4441*(1-male))+(-1.4792*LN(age))+(0*LN(age)*LN(age))+(-14.4588*LN(age)*(1-male))+(1.8515*LN(age)*LN(age)*(1-male))+(-0.9119*LN(sbp))+(-0.2767*smoke)+(-0.7181*LN(tc/hdl))+(-0.1759*1)+(-0.1999*1*(1-male))+(-0.5865*0)+(0*0*male))))))),2)};
+        
+risk_5_mi : { risk_high_ovr=0 and nvl(hdl,0)>0 => round(100*(1-EXP(-EXP((LN(5)-(11.4712+(10.5109*(1-male))+(-0.7965*LN(age))+(0*LN(age)*LN(age))+(-5.4216*LN(age)*(1-male))+(0.7101*LN(age)*LN(age)*(1-male))+(-0.6623*LN(sbp))+(-0.2675*smoke)+(-0.4277*LN(tc/hdl))+(-0.1534*dm)+(-0.1165*dm*(1-male))+(0*lvh)+-0.1588*lvh*male)))/(EXP(3.4064)*EXP(-0.8584*(11.4712+(10.5109*(1-male))+(-0.7965*LN(age))+(0*LN(age)*LN(age))+(-5.4216*LN(age)*(1-male))+(0.7101*LN(age)*LN(age)*(1-male))+(-0.6623*LN(sbp))+(-0.2675*smoke)+(-0.4277*LN(tc/hdl))+(-0.1534*dm)+(-0.1165*dm*(1-male))+(0*lvh)+(-0.1588*lvh*male))))))),2)};
+        
+risk_5 : { risk_high_ovr=0 => nvl(risk_5_chd,0) + nvl(risk_5_mi,0)};
+```
+Finally 
+
+```
+cvra :  {risk_high_ovr=1 => 3},
+        { risk_5 >=15 => 3},
+        { risk_5 >=10 and risk_5 <15 => 2},
+        { risk_5 <10 => 1},{=>0};
+
+cvra_dx_uncoded : {cvra=3 and nvl(asm_cvra_val,0)=0=>1},{=>0};
+```
+
+As illustrated above picorules main motivation is to provide the ability to create and maintain readable code by abstractring away the irrelevant SQL statements. 
 
 
