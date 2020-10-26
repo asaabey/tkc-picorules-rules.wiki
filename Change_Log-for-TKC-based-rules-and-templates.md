@@ -1,11 +1,11 @@
 # Change log
 
-## Whats new in Oct 2020 updates
+## Whats new for Oct 2020 updates
 * Improved classification of RRT types, with improved discrepancy and chronology handling
 * Improved consistency in aetiology
 * Added virtual attributes for referrals and supportive care in careplan phenotypes
 * Added thyroid , COPD, cancer (breast, prostate, lung, rcc, crc) with metastases phenotypes
-
+* minor bug fixes
 ## Fix log
 ISSUE261020-01	Biopsy and US not appearing in At Risk
 FIX261020-01	At-risk of CKD now includes all excluding CKD & RRT. This was earlier limited to defined phenotypes
