@@ -60,3 +60,6 @@ FIX281020-01    careplan info shown only for pcis using is_pcis_flag
 
 ISSUE281020-02  edge case when hd happens on the day of transplant
 FIX281020-02    changed to gte for rrt=3 va
+
+ISSUE281020-03  Multiparity with renal transplant
+FIX281020-03    Multiparity with renal transplant handling in RRT with tx_multi
