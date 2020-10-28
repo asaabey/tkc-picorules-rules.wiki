@@ -63,3 +63,6 @@ FIX281020-02    changed to gte for rrt=3 va
 
 ISSUE281020-03  Multiparity with renal transplant
 FIX281020-03    Multiparity with renal transplant handling in RRT with tx_multi
+
+ISSUE291020-01  Soft tissue infection
+FIX291020-01    Added rule and template id_sti
