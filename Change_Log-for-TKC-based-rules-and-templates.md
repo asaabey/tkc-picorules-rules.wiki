@@ -57,3 +57,6 @@ FIX261020-16	referral related attributes, virtual att and template created
 
 ISSUE281020-01  careplan information for non-pcis shown which is not applicable
 FIX281020-01    careplan info shown only for pcis using is_pcis_flag
+
+ISSUE281020-02  edge case when hd happens on the day of transplant
+FIX281020-02    changed to gte for rrt=3 va
