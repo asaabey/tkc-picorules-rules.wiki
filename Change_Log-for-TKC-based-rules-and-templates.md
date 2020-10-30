@@ -66,3 +66,6 @@ FIX281020-03    Multiparity with renal transplant handling in RRT with tx_multi
 
 ISSUE291020-01  Soft tissue infection
 FIX291020-01    Added rule and template id_sti
+
+ISSUE311020-01  Tg4620 
+FIX311020-01    Improved sensitivity with assertion level handling
