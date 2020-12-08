@@ -1,5 +1,11 @@
 # Change log
 
+## Whats new for Dec 2020 updates
+* MBS item for dialysis
+* Rheumatoid arthitis
+* Clinic differentiation
+* EID alternatives picked up as virtual attributes
+
 ## Whats new for Oct 2020 updates
 * Improved classification of RRT types, with improved discrepancy and chronology handling
 * Improved consistency in aetiology
@@ -69,3 +75,15 @@ FIX291020-01    Added rule and template id_sti
 
 ISSUE311020-01  Tg4620 
 FIX311020-01    Improved sensitivity with assertion level handling
+
+ISSUE071220-01  MBS item for dialysis
+FIX071220-01    Added support in rrt 
+
+ISSUE081220-01  EID unlinked despite name and DOB
+FIX081220-01    Added dmg_eid_alt rule
+
+ISSUE091220-01  Rheumatoid arthritis
+FIX091220-01    added cd_rheum_ra
+
+ISSUS091220-02  differentiate between enc_op
+FIX091220-02    increased sensitivity in adminblocks to include 3 digits in att
