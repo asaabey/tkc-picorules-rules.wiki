@@ -1,12 +1,11 @@
-# Change log
 
-## Whats new for Dec 2020 updates
+## Dec 2020 updates
 * MBS item for dialysis
 * Rheumatoid arthitis
 * Clinic differentiation
 * EID alternatives picked up as virtual attributes
 
-## Whats new for Oct 2020 updates
+## Oct 2020 updates
 * Improved classification of RRT types, with improved discrepancy and chronology handling
 * Improved consistency in aetiology
 * Added virtual attributes for referrals and supportive care in careplan phenotypes
