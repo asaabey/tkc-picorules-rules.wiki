@@ -4,6 +4,7 @@
 * Rheumatoid arthitis
 * Clinic differentiation
 * EID alternatives picked up as virtual attributes
+* Fixed DM type 2 misclassification
 
 ## Oct 2020 updates
 * Improved classification of RRT types, with improved discrepancy and chronology handling
@@ -86,3 +87,6 @@ FIX091220-01    added cd_rheum_ra
 
 ISSUS091220-02  differentiate between enc_op
 FIX091220-02    increased sensitivity in adminblocks to include 3 digits in att
+
+ISSUS091220-03  DM type 2 misclassfication based on erroneous icd coding
+FIX091220-03    Changed rule block cd_dm_dx dm_type_1 by prioritising ICPC
