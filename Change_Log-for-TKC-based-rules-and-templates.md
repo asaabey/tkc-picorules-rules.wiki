@@ -1,3 +1,5 @@
+## Aug 2022 updates
+* Copying enumeration details from template
 
 ## Dec 2020 updates
 * MBS item for dialysis
