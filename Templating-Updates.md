@@ -10,5 +10,5 @@ and paste to CWS
 
 ![Screenshot 2022-08-29 075832](https://user-images.githubusercontent.com/22384028/187097471-d75ebb3d-34c1-41fc-ace9-2fa2f973491c.png)
 
-I think it needs a few more adjustments, but hopefully would be a big time saver. For technical details [Template updates](asaabey/tkc-picorules-rules/wiki/Templates)
+I think it needs a few more adjustments, but hopefully would be a big time saver. 
 
